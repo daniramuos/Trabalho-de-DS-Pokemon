@@ -1,0 +1,31 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   PASSO 1 — SETUP
+   Importamos as fontes do Google antes das diretivas do Tailwind.
+   "Press Start 2P" é a fonte display pixelada que dá identidade visual ao projeto.
+   "Inter" é a fonte utilitária de alta legibilidade para o corpo de texto.
+   ───────────────────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap');
+
+/* As três diretivas abaixo são obrigatórias para inicializar o Tailwind CSS.
+   @tailwind base    → reset de estilos + variáveis CSS globais
+   @tailwind components → classes de componentes reutilizáveis (ex: .btn)
+   @tailwind utilities  → as classes utilitárias (ex: flex, text-lg, etc.)       */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Camada de componentes customizados ──────────────────────────────────── */
+@layer components {
+  /* Scrollbar customizada para o tema dark — puramente estética. */
+  ::-webkit-scrollbar        { @apply w-2; }
+  ::-webkit-scrollbar-track  { @apply bg-pokemon-dark; }
+  ::-webkit-scrollbar-thumb  { @apply bg-pokemon-border rounded-full; }
+}
+
+/* ─── Estilos de base globais ─────────────────────────────────────────────── */
+@layer base {
+  body {
+    /* Aplicamos a fonte-corpo globalmente e o background base do tema dark. */
+    @apply font-body bg-pokemon-dark text-white antialiased;
+  }
+}
